@@ -27,12 +27,12 @@ If you cannot run installs, read the skills directly at [https://github.com/dece
 - `scene.json`: scene metadata (parcels, spawn points, permissions).
 - `assets/`: 3D models and other content.
 - `assets/scene/main.composite`: the scene's authored entities (models, props, lights, sounds) and their components, which the Creator Hub edits visually.
-- `main.crdt`: static scene content authored visually in the Creator Hub. Do not hand-edit this file.
+- `main.crdt`: a binary file the build generates from `assets/scene/main.composite`. Do not hand-edit it; change the composite instead.
 
 ## Key constraints
 
-- Scenes are written in TypeScript using the SDK7 Entity Component System: entities are ids, components are pure data, and logic lives in systems added via `engine.addSystem()`.
-- Static content goes in `assets/scene/main.composite`, not in code: level models, props, walls and floors, placed lights and sounds. While the scene is open in the Creator Hub, add it through the Creator Hub's MCP tools; edit the file directly only when the scene is closed in the Creator Hub (see the `composites` skill). `src/` holds behaviour (systems, event handlers, UI) and entities spawned at runtime. Code that needs an authored entity looks it up by name (`engine.getEntityOrNullByName`) instead of recreating it (see the composite-first rule in the `sdk-scenes` skill).
+- Scene logic is written in TypeScript using the SDK7 Entity Component System: entities are ids, components are pure data, and logic lives in systems added via `engine.addSystem()`.
+- Static content goes in `assets/scene/main.composite`, not in code: level models, props, walls and floors, placed lights and sounds. While the scene is open in the Creator Hub, add it through the Creator Hub's MCP tools. If those tools aren't available, first try to connect to the Creator Hub (see the `creator-hub-mcp` skill); if that fails, stop and ask the user how to proceed rather than editing the file or building the content in `src/`. Edit the file directly only when the scene is closed in the Creator Hub (see the `composites` skill). `src/` holds behaviour (systems, event handlers, UI) and entities spawned at runtime. Code that needs an authored entity looks it up by name (`engine.getEntityOrNullByName`) instead of recreating it (see the composite-first rule in the `sdk-scenes` skill).
 - Scene content must stay within Decentraland's scene limits (triangle, material, and texture budgets scale with parcel count).
 
 ## Documentation
